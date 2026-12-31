@@ -1,90 +1,137 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Épico - Productora Audiovisual</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700&display=swap" rel="stylesheet">
-  <style>
-    @font-face {
-      font-family: 'ClassyMarisa';
-      src: url('fonts/ClassyMarisa-Regular.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-  </style>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="js/slider.js"></script>
-</head>
-<body>
-
-  <header>
-    <nav>
-      <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#portafolio">Portafolio</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <section class="hero" id="inicio">
-    <div class="slider">
-      <div class="slide"><img src="img/bg1.jpg" alt="Slide 1"></div>
-      <div class="slide"><img src="img/bg2.jpg" alt="Slide 2"></div>
-      <div class="slide"><img src="img/bg3.jpg" alt="Slide 3"></div>
-    </div>
-    <h1 class="animated-text">Épico - Capturamos tus momentos inolvidables</h1>
-    <a href="#contacto" class="cta">Reserva ahora</a>
-  </section>
-
-  <section class="servicios" id="servicios">
-    <h2>Servicios</h2>
-    <div class="cards">
-      <div class="card"> <h3>Bodas</h3> <p>Cobertura completa de tu gran día.</p> </div>
-      <div class="card"> <h3>Empresariales</h3> <p>Videos e imágenes para tu empresa.</p> </div>
-      <div class="card"> <h3>Cumpleaños</h3> <p>Captura cada momento especial.</p> </div>
-    </div>
-  </section>
-
-  <section class="portafolio" id="portafolio">
-    <h2>Portafolio</h2>
-    <div class="imagenes">
-      <img src="img/foto1.jpg" alt="Evento 1" class="img-animada">
-      <img src="img/foto2.jpg" alt="Evento 2" class="img-animada">
-      <img src="img/foto3.jpg" alt="Evento 3" class="img-animada">
-    </div>
-  </section>
-
-  <section class="contacto" id="contacto">
-    <h2>Contacto</h2>
-    <form>
-      <input type="text" placeholder="Nombre" required>
-      <input type="email" placeholder="Correo" required>
-      <textarea placeholder="Mensaje" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
-    <p>Síguenos en 
-      <a href="#">Facebook</a> | 
-      <a href="#">Instagram</a>
-    </p>
-  </section>
-
-  <footer>
-    <p>© 2025 Épico Productora - Todos los derechos reservados</p>
-  </footer>
-
-  <script>
-    $('nav a').on('click', function(e){
-      e.preventDefault();
-      $('html, body').animate({
-        scrollTop: $($(this).attr('href')).offset().top
-      }, 800);
-    });
-  </script>
-
-</body>
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Épico — Fotografía y cine de eventos</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/slider.js"></script>
+  </head>
+  <body>
+    <header id="inicio">
+      <img id="cover" fetchpriority="high" alt="" src="img/bg1.jpg" />
+      <nav>
+        <a class="logo" href="#inicio">ÉPICO<sup>✳</sup></a>
+        <div id="links">
+          <a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a>
+        </div>
+        <a class="pill" href="#contacto">Contacto ↗</a
+        ><button id="menu" aria-controls="links" aria-expanded="false">
+          Menú
+        </button>
+      </nav>
+      <div class="intro">
+        <small>Fotografía y producción audiovisual</small>
+        <h1>Historias que<br /><em>se sienten.</em></h1>
+        <a class="pill" href="#portafolio">Ver portafolio　↓</a>
+      </div>
+      <div class="bottom">
+        <span>ÉPICO　 /　 Selección del estudio</span>
+        <div class="controls" id="hero">
+          <button aria-label="Foto anterior">←</button
+          ><span aria-live="polite">01 / 03</span
+          ><button aria-label="Foto siguiente">→</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="servicios">
+        <small>01　 /　 Servicios</small>
+        <h2>Tu evento en imágenes</h2>
+        <div class="grid">
+          <article>
+            <h3>Bodas</h3>
+            <p>Desde los preparativos hasta el último baile.</p>
+            <a href="#contacto" data-service="0">Preparar solicitud ↗</a>
+          </article>
+          <article>
+            <h3>Empresas</h3>
+            <p>Retratos de equipo, lanzamientos y eventos de marca.</p>
+            <a href="#contacto" data-service="1">Preparar solicitud ↗</a>
+          </article>
+          <article>
+            <h3>Cumpleaños</h3>
+            <p>Los abrazos, las sorpresas y todo lo que pasa entre fotos.</p>
+            <a href="#contacto" data-service="2">Preparar solicitud ↗</a>
+          </article>
+        </div>
+      </section>
+      <section id="portafolio">
+        <small>02　 /　 Portafolio</small>
+        <h2>Historias recientes</h2>
+        <div class="grid">
+          <button class="photo" aria-label="Ampliar Camino al altar">
+            <img
+              loading="lazy"
+              alt="Camino al altar"
+              src="img/foto1.jpg"
+            /><span>01　 Camino al altar　 ↗</span></button
+          ><button class="photo" aria-label="Ampliar Pista de baile">
+            <img loading="lazy" alt="Pista de baile" src="img/foto2.jpg" /><span
+              >02　 Pista de baile　 ↗</span
+            ></button
+          ><button class="photo" aria-label="Ampliar Recepción">
+            <img loading="lazy" alt="Recepción" src="img/foto3.jpg" /><span
+              >03　 Recepción　 ↗</span
+            >
+          </button>
+        </div>
+      </section>
+      <section id="contacto">
+        <div>
+          <small>Contacto</small>
+          <h2>Cuéntanos<br /><em>tu idea.</em></h2>
+          <p>
+            Genera un mensaje para compartir con el estudio. La solicitud se
+            prepara en tu dispositivo y queda pendiente de envío.
+          </p>
+        </div>
+        <form>
+          <label
+            >Nombre<input
+              required
+              name="nombre"
+              maxlength="80"
+              pattern=".*\S.*" /></label
+          ><label
+            >Correo electrónico<input
+              name="correo"
+              required
+              type="email" /></label
+          ><label
+            >Servicio<select name="servicio">
+              <option>Bodas</option>
+              <option>Empresas</option>
+              <option>Cumpleaños</option>
+              <option>Otro</option>
+            </select></label
+          ><label
+            >Fecha, lugar y detalles<textarea
+              name="mensaje"
+              rows="4"
+              maxlength="1200"
+              required
+            ></textarea></label
+          ><button class="pill">Preparar mensaje ↗</button>
+          <div id="draft" hidden>
+            <label>Tu mensaje<textarea readonly rows="6"></textarea></label
+            ><button type="button" id="copy">Copiar mensaje</button>
+            <p role="status"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      © Épico Productora　 ·　 Diseño de Jorge Campoblanco
+      <a href="#inicio">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-label="Portafolio ampliado">
+      <button id="close" aria-label="Cerrar">×</button><img alt="" />
+      <div class="controls" id="viewer">
+        <button aria-label="Foto anterior">←</button
+        ><span aria-live="polite">01 / 03</span
+        ><button aria-label="Foto siguiente">→</button>
+      </div>
+    </dialog>
+  </body>
 </html>
